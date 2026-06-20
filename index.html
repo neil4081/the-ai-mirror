@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The AI Mirror — Exploring AI's Impact on Society</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:        #2F4F4F;
+      --bg-dark:   #1C3535;
+      --bg-darker: #0D2020;
+      --blue:      #1E90FF;
+      --teal:      #00CED1;
+      --white:     #FFFFFF;
+      --grey:      #B0C4C4;
+      --card:      rgba(10, 30, 30, 0.85);
+      --border:    rgba(0, 206, 209, 0.3);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Roboto', sans-serif;
+      background-color: var(--bg);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ── NAVIGATION ── */
+    nav {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(10, 28, 28, 0.97);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--teal);
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.9rem 2rem;
+    }
+    .nav-brand { font-size: 1.2rem; font-weight: 900; color: var(--teal); letter-spacing: 3px; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--grey); text-decoration: none; font-size: 0.8rem;
+      letter-spacing: 2px; text-transform: uppercase;
+      padding-bottom: 3px; border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .nav-links a.lnk-social:hover  { color: var(--blue); border-color: var(--blue); }
+    .nav-links a.lnk-ethical:hover { color: var(--teal); border-color: var(--teal); }
+    .nav-links a.lnk-legal:hover   { color: #9B59B6;    border-color: #9B59B6; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--teal); }
+    @media (max-width: 600px) {
+      .nav-links {
+        display: none; flex-direction: column; gap: 1.2rem;
+        position: absolute; top: 100%; left: 0; right: 0;
+        background: rgba(10,28,28,0.99); padding: 1.5rem 2rem;
+      }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+    }
+
+    /* ── HERO (SCENE 1) ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center; padding: 6rem 2rem 4rem;
+      background: var(--bg-darker);
+      position: relative; overflow: hidden;
+    }
+    .matrix-bg {
+      position: absolute; inset: 0;
+      font-family: monospace; font-size: 13px; line-height: 1.6;
+      color: var(--teal); opacity: 0.04;
+      overflow: hidden; pointer-events: none; user-select: none;
+      white-space: pre-wrap; padding: 1rem;
+    }
+    .hero-eyebrow {
+      font-size: 0.7rem; letter-spacing: 5px; text-transform: uppercase;
+      color: var(--teal); margin-bottom: 1.5rem; opacity: 0.9;
+    }
+    .hero-title {
+      font-size: clamp(3.5rem, 11vw, 8rem); font-weight: 900;
+      line-height: 0.95; letter-spacing: -3px; margin-bottom: 1.75rem;
+    }
+    .hero-title .the-word { display: block; font-size: 0.28em; font-weight: 300; letter-spacing: 12px; color: var(--grey); margin-bottom: 0.3em; }
+    .hero-title .ai-word     { color: var(--blue); }
+    .hero-title .mirror-word { color: var(--white); }
+    .hero-sub {
+      font-size: 1.05rem; color: var(--grey); max-width: 580px;
+      line-height: 1.8; margin-bottom: 2.75rem; font-weight: 300;
+    }
+    .btn-cta {
+      display: inline-block; background: var(--blue); color: #fff;
+      padding: 0.9rem 2.5rem; font-family: 'Roboto', sans-serif;
+      font-size: 0.85rem; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; text-decoration: none;
+      border: none; border-radius: 3px; cursor: pointer;
+      box-shadow: 0 0 24px rgba(30,144,255,0.45);
+      transition: background 0.25s, box-shadow 0.25s, transform 0.2s;
+    }
+    .btn-cta:hover { background: var(--teal); box-shadow: 0 0 32px rgba(0,206,209,0.55); transform: translateY(-2px); }
+    .hero-stats {
+      display: flex; gap: 3.5rem; margin-top: 4rem; flex-wrap: wrap; justify-content: center;
+    }
+    .hero-stat .number { font-size: 2rem; font-weight: 900; color: var(--teal); }
+    .hero-stat .label  { font-size: 0.7rem; color: var(--grey); text-transform: uppercase; letter-spacing: 1px; margin-top: 0.2rem; }
+    @media (max-width: 600px) { .hero-stats { gap: 2rem; } .hero-stat .number { font-size: 1.6rem; } }
+
+    /* ── SHARED SECTION ── */
+    section { padding: 5rem 2rem; }
+    .container { max-width: 1080px; margin: 0 auto; }
+    .scene-label {
+      font-size: 0.7rem; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 0.6rem;
+    }
+    .scene-label.s  { color: var(--blue); }
+    .scene-label.e  { color: var(--teal); }
+    .scene-label.l  { color: #9B59B6; }
+    .section-heading { font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 900; margin-bottom: 0.7rem; line-height: 1.1; }
+    .section-desc { color: var(--grey); line-height: 1.75; max-width: 620px; margin-bottom: 3rem; font-size: 0.97rem; }
+
+    /* ── FADE IN ── */
+    .fade-in { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── SCENE 2: SOCIAL QUIZ ── */
+    #social { background: var(--bg); }
+    .quiz-shell {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px; padding: 2rem;
+    }
+    .scenario-tag { font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; color: var(--blue); margin-bottom: 0.6rem; }
+    .scenario-text {
+      font-style: italic; color: var(--grey); font-size: 1rem; line-height: 1.75;
+      border-left: 3px solid var(--blue); padding-left: 1rem; margin-bottom: 1.5rem;
+    }
+    .question-text { font-size: 1.1rem; font-weight: 700; margin-bottom: 1.25rem; }
+
+    /* Responsive Quiz Grid — from portfolio section 3.3 */
+    .quiz-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr; /* Desktop: 2 columns */
+      gap: 20px;
+    }
+    @media screen and (max-width: 600px) {
+      .quiz-container {
+        grid-template-columns: 1fr; /* Mobile: Stacks vertically */
+      }
+    }
+
+    .opt-btn {
+      background: rgba(0,0,0,0.35); border: 1px solid var(--border);
+      color: var(--white); padding: 0.85rem 1rem; font-family: 'Roboto', sans-serif;
+      font-size: 0.9rem; text-align: left; cursor: pointer; border-radius: 4px;
+      display: flex; align-items: flex-start; gap: 0.75rem;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .opt-btn .ltr {
+      background: rgba(0,206,209,0.15); color: var(--teal);
+      font-weight: 700; font-size: 0.75rem; padding: 0.15rem 0.45rem;
+      border-radius: 2px; min-width: 22px; text-align: center; flex-shrink: 0; margin-top: 1px;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--blue); background: rgba(30,144,255,0.1); }
+    .opt-btn.correct  { border-color: #00E57A !important; background: rgba(0,229,122,0.08) !important; }
+    .opt-btn.wrong    { border-color: #FF4545 !important; background: rgba(255,69,69,0.08)  !important; }
+    .opt-btn:disabled { cursor: default; }
+
+    .feedback-box {
+      margin-top: 1.5rem; padding: 1rem 1.2rem; border-radius: 4px;
+      font-size: 0.9rem; line-height: 1.65; display: none;
+    }
+    .feedback-box.ok  { background: rgba(0,229,122,0.08); border-left: 3px solid #00E57A; }
+    .feedback-box.bad { background: rgba(255,69,69,0.08);  border-left: 3px solid #FF4545; }
+
+    .quiz-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem; }
+    .progress-dots { display: flex; gap: 7px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border); }
+    .dot.now  { background: var(--blue); }
+    .dot.done { background: #00E57A; }
+    .score-txt { font-size: 0.85rem; color: var(--grey); }
+
+    .result-box { text-align: center; padding: 2rem 1rem; }
+    .result-box .big-score { font-size: 4.5rem; font-weight: 900; color: var(--teal); line-height: 1; }
+    .result-box .score-sub { color: var(--grey); font-size: 0.9rem; margin: 0.4rem 0 1.25rem; }
+    .result-box .result-msg { font-size: 1rem; line-height: 1.7; color: var(--grey); max-width: 480px; margin: 0 auto 1.75rem; }
+
+    /* ── SCENE 3: ETHICAL HUB ── */
+    #ethical { background: var(--bg-dark); }
+    .chart-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 6px; padding: 2rem; margin-bottom: 2rem;
+    }
+    .chart-card-title { font-size: 1rem; font-weight: 700; color: var(--teal); margin-bottom: 0.3rem; }
+    .chart-card-sub   { font-size: 0.8rem; color: var(--grey); margin-bottom: 1.5rem; }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem; margin-top: 1.5rem;
+    }
+    .stat-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 6px; padding: 1.4rem;
+      transition: border-color 0.2s;
+    }
+    .stat-card:hover { border-color: var(--teal); }
+    .stat-card .num  { font-size: 2.4rem; font-weight: 900; color: var(--teal); line-height: 1; }
+    .stat-card .lbl  { font-size: 0.82rem; color: var(--grey); margin-top: 0.5rem; line-height: 1.5; }
+
+    /* ── SCENE 4: LEGAL MAP ── */
+    #legal { background: var(--bg); }
+    .map-wrap {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 6px; padding: 1.5rem; overflow: hidden;
+    }
+    #worldmap { width: 100%; height: auto; display: block; }
+    .region-hit { cursor: pointer; }
+    .region-hit:hover path, .region-hit:hover ellipse, .region-hit:hover rect { filter: brightness(1.4); }
+    .pulse { cursor: pointer; }
+    .map-legend { display: flex; gap: 1.25rem; flex-wrap: wrap; margin-top: 1rem; }
+    .leg-item { display: flex; align-items: center; gap: 0.4rem; font-size: 0.78rem; color: var(--grey); }
+    .leg-dot  { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+    .map-hint { font-size: 0.78rem; color: var(--grey); font-style: italic; margin-top: 0.6rem; }
+
+    /* Modal */
+    .overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.75); z-index: 2000;
+      align-items: center; justify-content: center; padding: 1rem;
+    }
+    .overlay.open { display: flex; }
+    .modal {
+      background: #0D2626; border: 1px solid var(--teal);
+      border-radius: 6px; padding: 2rem; max-width: 510px; width: 100%;
+      position: relative; max-height: 90vh; overflow-y: auto;
+    }
+    .modal-close {
+      position: absolute; top: 1rem; right: 1rem;
+      background: none; border: none; color: var(--grey);
+      font-size: 1.6rem; cursor: pointer; line-height: 1;
+    }
+    .modal-close:hover { color: var(--white); }
+    .modal-region { font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; color: var(--teal); margin-bottom: 0.4rem; }
+    .modal-title  { font-size: 1.35rem; font-weight: 700; margin-bottom: 1rem; }
+    .modal-list   { list-style: none; }
+    .modal-list li {
+      padding: 0.55rem 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+      font-size: 0.9rem; color: var(--grey); line-height: 1.55;
+      display: flex; align-items: flex-start; gap: 0.5rem;
+    }
+    .modal-list li::before { content: '›'; color: var(--teal); font-size: 1.1rem; line-height: 1.4; flex-shrink: 0; }
+    .modal-badge {
+      display: inline-block; margin-top: 1rem; padding: 0.35rem 0.8rem;
+      border-radius: 3px; font-size: 0.78rem; font-weight: 700;
+    }
+    .badge-comp  { background: rgba(0,229,122,0.12); color: #00E57A; }
+    .badge-dev   { background: rgba(30,144,255,0.12); color: var(--blue); }
+    .badge-rest  { background: rgba(255,69,69,0.12);  color: #FF6B6B; }
+    .badge-vol   { background: rgba(255,165,0,0.12);  color: #FFA500; }
+
+    /* ── SCENE 5: FOOTER ── */
+    #footer { background: var(--bg-darker); border-top: 1px solid var(--border); }
+    .footer-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
+    }
+    @media (max-width: 600px) { .footer-grid { grid-template-columns: 1fr; } }
+    .footer-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 1.5rem; }
+    .form-row { margin-bottom: 1rem; }
+    .form-row label { display: block; font-size: 0.72rem; letter-spacing: 1px; text-transform: uppercase; color: var(--grey); margin-bottom: 0.4rem; }
+    .form-row input, .form-row textarea {
+      width: 100%; background: rgba(0,0,0,0.45); border: 1px solid var(--border);
+      color: var(--white); padding: 0.7rem 1rem; font-family: 'Roboto', sans-serif;
+      font-size: 0.92rem; border-radius: 3px; transition: border-color 0.2s;
+    }
+    .form-row input:focus, .form-row textarea:focus { outline: none; border-color: var(--blue); }
+    .form-row textarea { height: 115px; resize: vertical; }
+    .btn-submit {
+      background: var(--blue); color: #fff; border: none;
+      padding: 0.7rem 2rem; font-family: 'Roboto', sans-serif;
+      font-size: 0.82rem; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; cursor: pointer; border-radius: 3px;
+      transition: background 0.2s;
+    }
+    .btn-submit:hover { background: var(--teal); }
+    .success-msg { display: none; margin-top: 1rem; color: #00E57A; font-size: 0.88rem; }
+    .journey-card {
+      background: rgba(0,206,209,0.04); border: 1px solid var(--border);
+      border-radius: 6px; padding: 2rem;
+    }
+    .journey-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .journey-card h3 { font-size: 1.1rem; color: var(--teal); margin-bottom: 1rem; }
+    .journey-list { list-style: none; }
+    .journey-list li {
+      padding: 0.55rem 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+      font-size: 0.88rem; color: var(--grey); display: flex; align-items: center; gap: 0.6rem;
+    }
+    .journey-list li .ck { color: #00E57A; font-weight: 900; }
+    .journey-quote {
+      margin-top: 1.5rem; font-style: italic; color: var(--grey);
+      font-size: 0.9rem; line-height: 1.65; text-align: center;
+    }
+    .footer-base {
+      text-align: center; border-top: 1px solid var(--border);
+      margin-top: 3rem; padding: 1.75rem 2rem;
+      color: var(--grey); font-size: 0.75rem; line-height: 1.8;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     NAVIGATION
+══════════════════════════════════════ -->
+<nav>
+  <div class="nav-brand">THE AI MIRROR</div>
+  <button class="hamburger" onclick="toggleNav()" aria-label="Toggle navigation">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#social"  class="lnk-social">Social</a></li>
+    <li><a href="#ethical" class="lnk-ethical">Ethical</a></li>
+    <li><a href="#legal"   class="lnk-legal">Legal</a></li>
+  </ul>
+</nav>
+
+<!-- ══════════════════════════════════════
+     SCENE 1 — HERO
+══════════════════════════════════════ -->
+<section id="hero">
+  <div class="matrix-bg" id="matrixBg" aria-hidden="true"></div>
+  <div style="position:relative;z-index:1;">
+    <p class="hero-eyebrow">Year 11 Enterprise Computing &mdash; Interactive Media Assessment</p>
+    <h1 class="hero-title">
+      <span class="the-word">THE</span>
+      <span class="ai-word">AI</span> <span class="mirror-word">MIRROR</span>
+    </h1>
+    <p class="hero-sub">
+      Explore the Social, Ethical, and Legal realities of Artificial Intelligence.
+      Think you can spot the difference between human and machine?
+    </p>
+    <a href="#social" class="btn-cta">Start Journey</a>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="number">500%</div>
+        <div class="label">Deepfake growth 2020–2026</div>
+      </div>
+      <div class="hero-stat">
+        <div class="number">72%</div>
+        <div class="label">Students use AI for content</div>
+      </div>
+      <div class="hero-stat">
+        <div class="number">45+</div>
+        <div class="label">Countries now regulating AI</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SCENE 2 — SOCIAL: SPOT THE BOT QUIZ
+══════════════════════════════════════ -->
+<section id="social">
+  <div class="container">
+    <div class="fade-in">
+      <p class="scene-label s">Scene 02 &mdash; Social Impact</p>
+      <h2 class="section-heading">Spot the Bot</h2>
+      <p class="section-desc">
+        AI is reshaping how we perceive reality online. Test your awareness with real-world scenarios
+        — and discover the social consequences hiding behind the technology.
+      </p>
+      <div class="quiz-shell" id="quiz"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SCENE 3 — ETHICAL: DATA HUB
+══════════════════════════════════════ -->
+<section id="ethical">
+  <div class="container">
+    <div class="fade-in">
+      <p class="scene-label e">Scene 03 &mdash; Ethical Implications</p>
+      <h2 class="section-heading">The Ethical Data Hub</h2>
+      <p class="section-desc">
+        How deeply is AI embedded in our education system? Hover over each bar to reveal the ethical
+        implications behind each use case. Source: Educators' AI Integration Survey, 2024.
+      </p>
+
+      <div class="chart-card">
+        <p class="chart-card-title">AI Use in Schools — 2024 Report</p>
+        <p class="chart-card-sub">Reported by educators — percentage using AI tools per category (hover for insights)</p>
+        <div style="position:relative;width:100%;height:310px;">
+          <canvas id="aiChart"
+            role="img"
+            aria-label="Bar chart showing AI use in schools: Grading Assistance 68%, Personalized Learning 57%, Admin Automation 34%, Content Generation 72%">
+            AI use in schools data: Grading Assistance 68%, Personalized Learning 57%, Admin Automation 34%, Content Generation 72%.
+          </canvas>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="num">96%</div>
+          <div class="lbl">of deepfake videos online are non-consensual sexual imagery — overwhelmingly targeting women (Sensity.ai)</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">375M</div>
+          <div class="lbl">workers globally may need to switch occupations by 2030 due to AI-driven automation (McKinsey)</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">550T</div>
+          <div class="lbl">tonnes of CO₂ emitted training GPT-3 alone — the lifetime emissions of five cars combined</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">3B+</div>
+          <div class="lbl">photos scraped by Clearview AI without user consent, used for facial recognition surveillance</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SCENE 4 — LEGAL: GLOBAL AI LAWS MAP
+══════════════════════════════════════ -->
+<section id="legal">
+  <div class="container">
+    <div class="fade-in">
+      <p class="scene-label l">Scene 04 &mdash; Legal Frameworks</p>
+      <h2 class="section-heading">Global AI Laws Map</h2>
+      <p class="section-desc">
+        Click a highlighted region to explore how governments worldwide are responding to the AI
+        revolution through legislation and policy frameworks.
+      </p>
+
+      <div class="map-wrap">
+        <svg id="worldmap" viewBox="0 0 1000 480" xmlns="http://www.w3.org/2000/svg" aria-label="Interactive world map showing AI legal frameworks by region">
+          <!-- Ocean base -->
+          <rect width="1000" height="480" fill="rgba(5,20,20,0.9)" rx="4"/>
+          <!-- Grid -->
+          <line x1="0" y1="240" x2="1000" y2="240" stroke="rgba(0,206,209,0.07)" stroke-width="1"/>
+          <line x1="500" y1="0"   x2="500"  y2="480" stroke="rgba(0,206,209,0.07)" stroke-width="1"/>
+
+          <!-- ── CONTINENTS (neutral) ── -->
+          <!-- Russia -->
+          <path d="M390,18 L940,18 L950,38 L870,58 L650,68 L430,55 L390,38 Z"
+                fill="rgba(80,110,110,0.25)" stroke="rgba(120,150,150,0.25)" stroke-width="1"/>
+          <!-- South America -->
+          <path d="M148,224 L238,222 L258,270 L248,350 L210,415 L168,422 L136,385 L126,310 L136,255 Z"
+                fill="rgba(80,110,110,0.25)" stroke="rgba(120,150,150,0.25)" stroke-width="1"/>
+          <!-- Africa -->
+          <path d="M392,162 L516,162 L530,248 L514,365 L456,422 L394,402 L364,308 L364,228 Z"
+                fill="rgba(80,110,110,0.25)" stroke="rgba(120,150,150,0.25)" stroke-width="1"/>
+          <!-- Middle East -->
+          <path d="M524,136 L616,136 L626,220 L536,228 L516,178 Z"
+                fill="rgba(80,110,110,0.25)" stroke="rgba(120,150,150,0.25)" stroke-width="1"/>
+          <!-- India -->
+          <path d="M638,138 L708,138 L718,238 L668,266 L628,228 L628,168 Z"
+                fill="rgba(80,110,110,0.25)" stroke="rgba(120,150,150,0.25)" stroke-width="1"/>
+          <!-- SE Asia -->
+          <path d="M758,178 L858,178 L868,278 L798,298 L748,258 L738,218 Z"
+                fill="rgba(80,110,110,0.25)" stroke="rgba(120,150,150,0.25)" stroke-width="1"/>
+          <!-- Japan -->
+          <ellipse cx="900" cy="108" rx="18" ry="38" fill="rgba(80,110,110,0.25)" stroke="rgba(120,150,150,0.25)" stroke-width="1"/>
+
+          <!-- ── INTERACTIVE REGIONS ── -->
+          <!-- USA / North America — Blue (developing) -->
+          <g class="region-hit" data-region="usa" tabindex="0" role="button" aria-label="United States — click for AI law details">
+            <path d="M74,38 L258,38 L268,78 L248,128 L218,158 L188,188 L148,198 L118,178 L74,138 L54,88 Z"
+                  fill="rgba(30,144,255,0.18)" stroke="rgba(30,144,255,0.45)" stroke-width="1.5"/>
+          </g>
+
+          <!-- EU / Europe — Purple (comprehensive) -->
+          <g class="region-hit" data-region="eu" tabindex="0" role="button" aria-label="European Union — click for AI law details">
+            <path d="M418,38 L528,38 L538,78 L518,128 L478,148 L428,138 L408,98 L408,58 Z"
+                  fill="rgba(155,89,182,0.22)" stroke="rgba(155,89,182,0.55)" stroke-width="1.5"/>
+          </g>
+
+          <!-- UK — Blue (developing) -->
+          <g class="region-hit" data-region="uk" tabindex="0" role="button" aria-label="United Kingdom — click for AI law details">
+            <ellipse cx="395" cy="78" rx="16" ry="26"
+                     fill="rgba(30,144,255,0.28)" stroke="rgba(30,144,255,0.65)" stroke-width="1.5"/>
+          </g>
+
+          <!-- China / East Asia — Red (restrictive) -->
+          <g class="region-hit" data-region="china" tabindex="0" role="button" aria-label="China — click for AI law details">
+            <path d="M680,48 L876,48 L898,78 L868,168 L798,188 L718,168 L688,128 L658,78 Z"
+                  fill="rgba(255,69,69,0.18)" stroke="rgba(255,69,69,0.45)" stroke-width="1.5"/>
+          </g>
+
+          <!-- Australia — Teal (voluntary) -->
+          <g class="region-hit" data-region="australia" tabindex="0" role="button" aria-label="Australia — click for AI law details">
+            <path d="M726,316 L876,316 L888,396 L838,428 L758,438 L718,398 L708,358 Z"
+                  fill="rgba(0,206,209,0.18)" stroke="rgba(0,206,209,0.45)" stroke-width="1.5"/>
+          </g>
+
+          <!-- ── PULSE DOTS (click indicators) ── -->
+          <circle class="pulse" data-region="usa"       cx="162" cy="112" r="7" fill="rgba(30,144,255,0.9)"/>
+          <circle class="pulse" data-region="eu"        cx="472" cy="88"  r="7" fill="rgba(155,89,182,0.9)"/>
+          <circle class="pulse" data-region="uk"        cx="395" cy="76"  r="5" fill="rgba(30,144,255,0.9)"/>
+          <circle class="pulse" data-region="china"     cx="778" cy="108" r="7" fill="rgba(255,69,69,0.9)"/>
+          <circle class="pulse" data-region="australia" cx="798" cy="378" r="7" fill="rgba(0,206,209,0.9)"/>
+
+          <!-- ── LABELS ── -->
+          <text x="162" y="148" text-anchor="middle" fill="rgba(255,255,255,0.55)" font-size="10" font-family="Roboto,sans-serif" pointer-events="none">NORTH AMERICA</text>
+          <text x="472" y="98"  text-anchor="middle" fill="rgba(255,255,255,0.65)" font-size="10" font-family="Roboto,sans-serif" pointer-events="none">EUROPE</text>
+          <text x="395" y="78"  text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="8"  font-family="Roboto,sans-serif" pointer-events="none">UK</text>
+          <text x="185" y="308" text-anchor="middle" fill="rgba(255,255,255,0.4)"  font-size="9"  font-family="Roboto,sans-serif" pointer-events="none">S. AMERICA</text>
+          <text x="446" y="290" text-anchor="middle" fill="rgba(255,255,255,0.4)"  font-size="9"  font-family="Roboto,sans-serif" pointer-events="none">AFRICA</text>
+          <text x="778" y="118" text-anchor="middle" fill="rgba(255,255,255,0.65)" font-size="10" font-family="Roboto,sans-serif" pointer-events="none">CHINA / EAST ASIA</text>
+          <text x="798" y="388" text-anchor="middle" fill="rgba(255,255,255,0.65)" font-size="10" font-family="Roboto,sans-serif" pointer-events="none">AUSTRALIA</text>
+        </svg>
+
+        <div class="map-legend">
+          <div class="leg-item"><div class="leg-dot" style="background:rgba(155,89,182,0.9)"></div>Comprehensive legislation</div>
+          <div class="leg-item"><div class="leg-dot" style="background:rgba(30,144,255,0.9)"></div>Developing frameworks</div>
+          <div class="leg-item"><div class="leg-dot" style="background:rgba(255,69,69,0.9)"></div>State-controlled / restrictive</div>
+          <div class="leg-item"><div class="leg-dot" style="background:rgba(0,206,209,0.9)"></div>Voluntary / principles-based</div>
+          <div class="leg-item"><div class="leg-dot" style="background:rgba(80,110,110,0.5)"></div>Limited / no legislation</div>
+        </div>
+        <p class="map-hint">Click any highlighted region to explore its AI regulatory framework.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SCENE 5 — FOOTER
+══════════════════════════════════════ -->
+<section id="footer">
+  <div class="container">
+    <div class="footer-grid">
+
+      <!-- Feedback form -->
+      <div>
+        <h3 class="footer-title">Share Your Thoughts</h3>
+        <div class="form-row">
+          <label for="formName">Name (optional)</label>
+          <input type="text" id="formName" placeholder="Your name...">
+        </div>
+        <div class="form-row">
+          <label for="formFeedback">Your Feedback</label>
+          <textarea id="formFeedback" placeholder="What did you think? Did this change how you see AI?"></textarea>
+        </div>
+        <button class="btn-submit" onclick="submitFeedback()">Submit Feedback</button>
+        <p class="success-msg" id="successMsg">✓ Thanks! Stay informed. Stay responsible.</p>
+      </div>
+
+      <!-- Journey summary -->
+      <div class="journey-card">
+        <div class="journey-icon">✓</div>
+        <h3>Your Journey Summary</h3>
+        <ul class="journey-list">
+          <li><span class="ck">✓</span> Explored the Social impact of AI on privacy and trust</li>
+          <li><span class="ck">✓</span> Analysed Ethical data on AI use in education</li>
+          <li><span class="ck">✓</span> Mapped Legal frameworks regulating AI globally</li>
+          <li><span class="ck">✓</span> Tested your ability to detect AI-generated content</li>
+        </ul>
+        <p class="journey-quote">
+          "You've explored how AI shapes our world across Social, Ethical, and Legal dimensions.
+          Stay informed. Stay responsible. <strong>Be the change.</strong>"
+        </p>
+      </div>
+
+    </div>
+  </div>
+  <div class="footer-base">
+    <p>The AI Mirror &mdash; Year 11 Enterprise Computing Assessment &nbsp;|&nbsp; Neilratan Ahuja &nbsp;|&nbsp; 2026</p>
+    <p>Data sources: Educators' AI Integration Survey 2024 &nbsp;|&nbsp; EU AI Act Official Database &nbsp;|&nbsp; Sensity.ai Deepfake Research</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     MODAL
+══════════════════════════════════════ -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+    <p class="modal-region" id="mRegion"></p>
+    <h3 class="modal-title"  id="mTitle"></h3>
+    <ul class="modal-list"   id="mList"></ul>
+    <span class="modal-badge" id="mBadge"></span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SCRIPTS
+══════════════════════════════════════ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+/* ── NAV ── */
+function toggleNav() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+});
+
+/* ── MATRIX BG ── */
+(function() {
+  const chars = '01アイミラー ARTIFICIAL INTELLIGENCE HARM BIAS DATA DEEP FAKE AI AI AI 01 ';
+  let html = '';
+  for (let r = 0; r < 55; r++) {
+    let row = '';
+    for (let c = 0; c < 90; c++) row += chars[Math.floor(Math.random() * chars.length)];
+    html += row + '\n';
+  }
+  document.getElementById('matrixBg').textContent = html;
+})();
+
+/* ── QUIZ ── */
+const questions = [
+  {
+    scenario: 'An AI recommendation algorithm analyses your browsing history, social media likes, and location data to personalise your news feed. Over time, you only see content that confirms your existing beliefs.',
+    question: 'What is the biggest social impact of this AI behaviour?',
+    options: [
+      'Loss of privacy and the creation of a "filter bubble"',
+      'Increased productivity in daily browsing',
+      'Better entertainment and more personalised content',
+      'No significant impact on society'
+    ],
+    correct: 0,
+    feedback: "This is called a 'filter bubble'. AI-driven recommendation systems prioritise engagement over truth, contributing to misinformation, political polarisation, and the erosion of shared reality — directly supporting the issue that people don't know what to believe anymore."
+  },
+  {
+    scenario: 'A video circulates online showing a well-known politician making inflammatory statements they never actually made. The video was generated in minutes using AI deepfake technology and shared millions of times before being debunked.',
+    question: 'Which category of AI harm does this represent?',
+    options: [
+      'Academic dishonesty and shortcuts',
+      'Synthetic media used to spread misinformation',
+      'Job displacement through automation',
+      'Environmental damage from AI computing'
+    ],
+    correct: 1,
+    feedback: 'This is an AI-generated deepfake used for misinformation. Deepfake content online grew over 500% between 2020 and 2026 (Sensity.ai). These tools are increasingly used to create disinformation, non-consensual imagery, and even fabricated legal evidence — a major illegal AI harm.'
+  },
+  {
+    scenario: 'A student submits a 2,000-word essay written entirely by an AI chatbot. The teacher cannot detect it. The student receives a high mark without developing any skills the assessment was designed to build.',
+    question: 'Beyond academic dishonesty, what is the broader ethical concern?',
+    options: [
+      'The AI should receive the grade instead of the student',
+      'There is no issue if the output is high quality',
+      'It undermines the development of critical thinking and genuine learning',
+      'It proves AI is superior to human intelligence'
+    ],
+    correct: 2,
+    feedback: "The ethical concern is about integrity and human development. When AI shortcuts replace genuine effort, students miss the opportunity to build critical thinking and problem-solving skills. The 2024 Educators' Report found 72% of students use AI for content generation — but learning is the process, not just the product."
+  }
+];
+
+let qIdx = 0, score = 0, answered = false;
+
+function renderQuiz() {
+  const el = document.getElementById('quiz');
+  if (qIdx >= questions.length) {
+    const pct = Math.round((score / questions.length) * 100);
+    const msg = pct >= 67
+      ? 'Strong awareness! You understand the real-world implications of AI misuse. Share what you\'ve learned with others.'
+      : 'Room to grow. AI\'s harms are subtle and constantly evolving. Review the scenarios above to sharpen your detection skills.';
+    el.innerHTML = `
+      <div class="result-box">
+        <div class="big-score">${score}/${questions.length}</div>
+        <p class="score-sub">Questions Correct &mdash; ${pct}%</p>
+        <p class="result-msg">${msg}</p>
+        <button class="btn-cta" onclick="restartQuiz()">Retake Quiz</button>
+      </div>`;
+    return;
+  }
+  const q = questions[qIdx];
+  const dots = questions.map((_,i) => `<div class="dot ${i < qIdx ? 'done' : i === qIdx ? 'now' : ''}"></div>`).join('');
+  const opts = q.options.map((o,i) => `
+    <button class="opt-btn" onclick="pick(${i})" data-i="${i}">
+      <span class="ltr">${['A','B','C','D'][i]}</span><span>${o}</span>
+    </button>`).join('');
+  el.innerHTML = `
+    <p class="scenario-tag">Scenario ${qIdx+1} of ${questions.length}</p>
+    <p class="scenario-text">${q.scenario}</p>
+    <p class="question-text">${q.question}</p>
+    <div class="quiz-container">${opts}</div>
+    <div class="feedback-box" id="fb"></div>
+    <div class="quiz-footer">
+      <div class="progress-dots">${dots}</div>
+      <span class="score-txt">Score: ${score}/${qIdx}</span>
+    </div>`;
+  answered = false;
+}
+
+function pick(i) {
+  if (answered) return;
+  answered = true;
+  const q = questions[qIdx];
+  const btns = document.querySelectorAll('.opt-btn');
+  btns.forEach(b => b.disabled = true);
+  const fb = document.getElementById('fb');
+  if (i === q.correct) {
+    score++;
+    btns[i].classList.add('correct');
+    fb.className = 'feedback-box ok';
+    fb.innerHTML = '<strong>✓ Correct!</strong> ' + q.feedback;
+  } else {
+    btns[i].classList.add('wrong');
+    btns[q.correct].classList.add('correct');
+    fb.className = 'feedback-box bad';
+    fb.innerHTML = '<strong>✗ Not quite.</strong> ' + q.feedback;
+  }
+  fb.style.display = 'block';
+  setTimeout(() => { qIdx++; renderQuiz(); }, 3800);
+}
+
+function restartQuiz() { qIdx = 0; score = 0; answered = false; renderQuiz(); }
+renderQuiz();
+
+/* ── CHART.JS ── */
+const insights = {
+  'Grading Assistance':     { v: 68, t: 'Automated grading can penalise students from non-dominant writing cultures. Removing human judgement risks embedding bias into academic outcomes.' },
+  'Personalised Learning':  { v: 57, t: 'AI personalisation can create learning bubbles, limiting exposure to diverse perspectives and reducing shared educational experiences across classrooms.' },
+  'Admin Automation':       { v: 34, t: 'AI handling enrolment and timetabling can embed historical biases, systematically disadvantaging students from under-resourced or minority communities.' },
+  'Content Generation':     { v: 72, t: 'Highest usage recorded. Widespread AI content generation undermines academic integrity and prevents development of critical thinking — a core 21st-century skill.' }
+};
+const labels = Object.keys(insights);
+const vals   = labels.map(l => insights[l].v);
+const colors = ['rgba(30,144,255,0.85)','rgba(0,206,209,0.85)','rgba(155,89,182,0.85)','rgba(255,69,69,0.85)'];
+const bords  = ['#1E90FF','#00CED1','#9B59B6','#FF4545'];
+
+new Chart(document.getElementById('aiChart'), {
+  type: 'bar',
+  data: {
+    labels,
+    datasets: [{
+      label: '% of Educators',
+      data: vals,
+      backgroundColor: colors,
+      borderColor: bords,
+      borderWidth: 2,
+      borderRadius: 4
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: {
+          label: ctx => ctx.parsed.y + '% of educators',
+          afterBody: ctx => ['\n⚠  ' + insights[ctx[0].label].t]
+        },
+        backgroundColor: 'rgba(10,28,28,0.98)',
+        borderColor: 'rgba(0,206,209,0.5)', borderWidth: 1,
+        titleColor: '#00CED1', bodyColor: '#B0C4C4',
+        padding: 14, bodyFont: { size: 12 }, displayColors: false
+      }
+    },
+    scales: {
+      y: {
+        beginAtZero: true, max: 100,
+        ticks: { color: 'rgba(176,196,196,0.7)', callback: v => v + '%' },
+        grid: { color: 'rgba(255,255,255,0.04)' },
+        border: { color: 'rgba(0,206,209,0.15)' }
+      },
+      x: {
+        ticks: { color: 'rgba(255,255,255,0.75)', font: { weight: '700', size: 12 } },
+        grid: { display: false },
+        border: { color: 'rgba(0,206,209,0.15)' }
+      }
+    }
+  }
+});
+
+/* ── MAP MODAL DATA ── */
+const regionDB = {
+  eu: {
+    region: 'European Union',
+    title:  'EU AI Act — 2024',
+    badge: 'badge-comp', badgeTxt: '● Comprehensive Legislation',
+    pts: [
+      "World's first comprehensive binding AI law — enacted June 2024 (EU AI Act Official Database)",
+      'Risk-based classification system: Unacceptable, High, Limited, and Minimal risk tiers',
+      'Bans real-time biometric surveillance in public spaces by law enforcement authorities',
+      'Generative AI (e.g. ChatGPT) must watermark and disclose all AI-generated content',
+      'Fines up to €35 million or 7% of global turnover for serious violations',
+      'High-risk AI in education, healthcare, and employment requires strict human oversight'
+    ]
+  },
+  usa: {
+    region: 'United States',
+    title:  'Executive Order on AI Safety — 2023',
+    badge: 'badge-dev', badgeTxt: '◐ Developing Framework',
+    pts: [
+      'No comprehensive federal AI law — regulation is fragmented across states and sectors',
+      'White House Executive Order (Oct 2023): mandates safety testing for frontier AI models',
+      'FTC actively investigates AI companies for deceptive and unfair practices',
+      'California SB 1047 (proposed): requires AI developers to conduct safety impact assessments',
+      'NIST AI Risk Management Framework provides voluntary guidance for organisations',
+      'Major gap: no federal law specifically governing deepfakes or AI-generated disinformation'
+    ]
+  },
+  uk: {
+    region: 'United Kingdom',
+    title:  'AI Regulation White Paper — 2023',
+    badge: 'badge-dev', badgeTxt: '◐ Principles-Based / Developing',
+    pts: [
+      'Principles-based approach — no new primary AI legislation enacted as of 2024',
+      'Five principles: safety, transparency, fairness, accountability, and contestability',
+      'Existing sector regulators (FCA, ICO, CMA) apply AI rules within their domains',
+      'Hosted global AI Safety Summits at Bletchley Park (2023) and Seoul (2024)',
+      'Announced intention to introduce binding obligations as AI technology matures',
+      'Online Safety Act 2023 partially addresses deepfakes and harmful AI-generated content'
+    ]
+  },
+  china: {
+    region: "People's Republic of China",
+    title:  'Generative AI Regulations — 2023',
+    badge: 'badge-rest', badgeTxt: '✕ State-Controlled / Restrictive',
+    pts: [
+      'Interim Measures for Generative AI Services enacted August 2023',
+      'All AI-generated content must align with "socialist core values" — state-mandated',
+      'Mandatory watermarking required for all AI-generated text, images, audio, and video',
+      'AI service providers must verify user identities using real-name registration',
+      'Training data must not contain content deemed to "subvert state power"',
+      'Deep synthesis (deepfake) technology has been tightly state-controlled since 2022'
+    ]
+  },
+  australia: {
+    region: 'Australia',
+    title:  'Responsible AI Framework — 2024',
+    badge: 'badge-vol', badgeTxt: '○ Voluntary / Principles-Based',
+    pts: [
+      'Voluntary principles-based framework — no binding AI legislation enacted as of 2026',
+      "Australia's AI Ethics Framework (2019) outlines 8 voluntary principles for organisations",
+      'Government consultation is ongoing to introduce mandatory guardrails for high-risk AI',
+      'Australian Human Rights Commission flagged AI as a significant human rights risk (2023)',
+      'Online Safety Act 2021 partially addresses deepfakes and harmful AI-generated content',
+      "CSIRO's Responsible AI program leads national AI safety research and public guidance"
+    ]
+  }
+};
+
+function openModal(key) {
+  const d = regionDB[key]; if (!d) return;
+  document.getElementById('mRegion').textContent = d.region;
+  document.getElementById('mTitle').textContent  = d.title;
+  document.getElementById('mList').innerHTML = d.pts.map(p => `<li>${p}</li>`).join('');
+  const b = document.getElementById('mBadge');
+  b.className = 'modal-badge ' + d.badge;
+  b.textContent = d.badgeTxt;
+  document.getElementById('overlay').classList.add('open');
+}
+function closeModal() { document.getElementById('overlay').classList.remove('open'); }
+document.getElementById('overlay').addEventListener('click', e => {
+  if (e.target === document.getElementById('overlay')) closeModal();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+document.querySelectorAll('.region-hit, .pulse').forEach(el => {
+  el.addEventListener('click', () => openModal(el.dataset.region));
+  el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') openModal(el.dataset.region); });
+});
+
+/* ── FEEDBACK FORM ── */
+function submitFeedback() {
+  const fb = document.getElementById('formFeedback').value.trim();
+  if (!fb) { alert('Please share your thoughts before submitting!'); return; }
+  document.getElementById('successMsg').style.display = 'block';
+  document.getElementById('formName').value     = '';
+  document.getElementById('formFeedback').value = '';
+}
+
+/* ── SCROLL FADE-IN ── */
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
